@@ -1,0 +1,383 @@
+{
+ "name": "Social needs atlas (panel page)",
+ "dir": "C:/path/to/out",
+ "dataFolder": "C:/path/to/csv/",
+ "theme": {
+  "name": "CivicTeal",
+  "primary": "#007f80",
+  "deep": "#014b51",
+  "warning": "#ffb81f",
+  "critical": "#da3a2f"
+ },
+ "tables": [
+  {
+   "name": "dim Neighborhood",
+   "csv": "dim Neighborhood.csv",
+   "key": "neighborhood_code",
+   "description": "113 neighborhoods (boundaries, key statistics, a livability score and a typology) and the derived reach and convergence measures",
+   "types": {
+    "neighborhood_code": "string",
+    "district_code": "string",
+    "cell": "string",
+    "bld_id": "string",
+    "parcel_id": "string",
+    "postcode": "string"
+   }
+  },
+  {
+   "name": "dim District",
+   "csv": "dim District.csv",
+   "key": "district_code",
+   "description": "21 districts, each in a cluster",
+   "types": {
+    "neighborhood_code": "string",
+    "district_code": "string",
+    "cell": "string",
+    "bld_id": "string",
+    "parcel_id": "string",
+    "postcode": "string"
+   }
+  },
+  {
+   "name": "view P1 Need",
+   "dax": "UNION (\n    SELECTCOLUMNS ( 'dim District',\n        \"row_id\", \"WK-\" & 'dim District'[district_code],\n        \"layer\", \"Districts\",\n        \"name\", 'dim District'[district],\n        \"category\", \"District\",\n        \"detail\", FORMAT ( 'dim District'[residents], \"#,0\" ) & \" residents\",\n        \"source\", BLANK (),\n        \"district\", 'dim District'[district],\n        \"neighborhood\", BLANK (),\n        \"cluster\", 'dim District'[cluster],\n        \"neighborhood_code\", BLANK (),\n        \"lat\", BLANK (),\n        \"lon\", BLANK (),\n        \"size\", BLANK (),\n        \"geom\", 'dim District'[wkt],\n        \"color\", \"#ffffff\",\n        \"outline\", \"#014b51\",\n        \"outline_w\", 1.6,\n        \"fill_t\", 100,\n        \"dash\", \"2,1.5\",\n        \"legend\", BLANK (),\n        \"label\", UPPER ( 'dim District'[district] ),\n        \"label_color\", \"#014b51\",\n        \"allow_sel\", \"no\",\n        \"extrude\", BLANK (),\n        \"img_w\", BLANK (),\n        \"img_h\", BLANK (),\n        \"value\", BLANK (),\n        \"value2\", BLANK (),\n        \"value3\", BLANK (),\n        \"residents\", BLANK () ),\n    SELECTCOLUMNS ( FILTER ( 'dim Neighborhood', NOT ( 'dim Neighborhood'[income_pct] > 0 ) ),\n        \"row_id\", \"BX-\" & 'dim Neighborhood'[neighborhood_code],\n        \"layer\", \"Households with a low income (%)\",\n        \"name\", 'dim Neighborhood'[neighborhood],\n        \"category\", 'dim Neighborhood'[district],\n        \"detail\", \"income not published (suppressed for small counts)\",\n        \"source\", BLANK (),\n        \"district\", 'dim Neighborhood'[district],\n        \"neighborhood\", 'dim Neighborhood'[neighborhood],\n        \"cluster\", 'dim Neighborhood'[cluster],\n        \"neighborhood_code\", 'dim Neighborhood'[neighborhood_code],\n        \"lat\", BLANK (),\n        \"lon\", BLANK (),\n        \"size\", BLANK (),\n        \"geom\", BLANK (),\n        \"color\", BLANK (),\n        \"outline\", BLANK (),\n        \"outline_w\", BLANK (),\n        \"fill_t\", BLANK (),\n        \"dash\", BLANK (),\n        \"legend\", BLANK (),\n        \"label\", BLANK (),\n        \"label_color\", BLANK (),\n        \"allow_sel\", \"no\",\n        \"extrude\", BLANK (),\n        \"img_w\", BLANK (),\n        \"img_h\", BLANK (),\n        \"value\", BLANK (),\n        \"value2\", BLANK (),\n        \"value3\", BLANK (),\n        \"residents\", 'dim Neighborhood'[residents] ),\n    SELECTCOLUMNS ( FILTER ( 'dim Neighborhood', 'dim Neighborhood'[income_pct] > 0 ),\n        \"row_id\", \"BU-\" & 'dim Neighborhood'[neighborhood_code],\n        \"layer\", \"Households with a low income (%)\",\n        \"name\", 'dim Neighborhood'[neighborhood],\n        \"category\", 'dim Neighborhood'[district],\n        \"detail\", 'dim Neighborhood'[income_pct] & \"% low income, \" & 'dim Neighborhood'[soc_min_pct] & \"% at or below the social minimum, \" & FORMAT ( 'dim Neighborhood'[support_per_1000], \"0\" ) & \" on income support per 1,000\",\n        \"source\", BLANK (),\n        \"district\", 'dim Neighborhood'[district],\n        \"neighborhood\", 'dim Neighborhood'[neighborhood],\n        \"cluster\", 'dim Neighborhood'[cluster],\n        \"neighborhood_code\", 'dim Neighborhood'[neighborhood_code],\n        \"lat\", BLANK (),\n        \"lon\", BLANK (),\n        \"size\", BLANK (),\n        \"geom\", 'dim Neighborhood'[wkt],\n        \"color\", SWITCH ( TRUE (), 'dim Neighborhood'[income_pct] < 30, \"#b2ebe9\", 'dim Neighborhood'[income_pct] < 40, \"#5cc4c0\", 'dim Neighborhood'[income_pct] < 50, \"#ffb81f\", 'dim Neighborhood'[income_pct] < 60, \"#e8813a\", \"#da3a2f\" ),\n        \"outline\", \"#ffffff\",\n        \"outline_w\", 0.6,\n        \"fill_t\", 22,\n        \"dash\", BLANK (),\n        \"legend\", SWITCH ( TRUE (), 'dim Neighborhood'[income_pct] < 30, \"< 30%\", 'dim Neighborhood'[income_pct] < 40, \"30 - 40%\", 'dim Neighborhood'[income_pct] < 50, \"40 - 50%\", 'dim Neighborhood'[income_pct] < 60, \"50 - 60%\", \"60%+\" ),\n        \"label\", BLANK (),\n        \"label_color\", BLANK (),\n        \"allow_sel\", \"yes\",\n        \"extrude\", BLANK (),\n        \"img_w\", BLANK (),\n        \"img_h\", BLANK (),\n        \"value\", 'dim Neighborhood'[income_pct],\n        \"value2\", 'dim Neighborhood'[soc_min_pct],\n        \"value3\", 'dim Neighborhood'[support_per_1000],\n        \"residents\", 'dim Neighborhood'[residents] )\n)",
+   "columns": [
+    {
+     "name": "row_id",
+     "type": "string"
+    },
+    {
+     "name": "layer",
+     "type": "string"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "category",
+     "type": "string"
+    },
+    {
+     "name": "detail",
+     "type": "string"
+    },
+    {
+     "name": "source",
+     "type": "string"
+    },
+    {
+     "name": "district",
+     "type": "string"
+    },
+    {
+     "name": "neighborhood",
+     "type": "string"
+    },
+    {
+     "name": "cluster",
+     "type": "string"
+    },
+    {
+     "name": "neighborhood_code",
+     "type": "string"
+    },
+    {
+     "name": "lat",
+     "type": "double"
+    },
+    {
+     "name": "lon",
+     "type": "double"
+    },
+    {
+     "name": "size",
+     "type": "double"
+    },
+    {
+     "name": "geom",
+     "type": "string"
+    },
+    {
+     "name": "color",
+     "type": "string"
+    },
+    {
+     "name": "outline",
+     "type": "string"
+    },
+    {
+     "name": "outline_w",
+     "type": "double"
+    },
+    {
+     "name": "fill_t",
+     "type": "double"
+    },
+    {
+     "name": "dash",
+     "type": "string"
+    },
+    {
+     "name": "legend",
+     "type": "string"
+    },
+    {
+     "name": "label",
+     "type": "string"
+    },
+    {
+     "name": "label_color",
+     "type": "string"
+    },
+    {
+     "name": "allow_sel",
+     "type": "string"
+    },
+    {
+     "name": "extrude",
+     "type": "double"
+    },
+    {
+     "name": "img_w",
+     "type": "double"
+    },
+    {
+     "name": "img_h",
+     "type": "double"
+    },
+    {
+     "name": "value",
+     "type": "double"
+    },
+    {
+     "name": "value2",
+     "type": "double"
+    },
+    {
+     "name": "value3",
+     "type": "double"
+    },
+    {
+     "name": "residents",
+     "type": "double"
+    }
+   ],
+   "measures": {
+    "RESIDENTS": "CALCULATE ( SUM ( 'view P1 Need'[residents] ), 'view P1 Need'[layer] = \"Households with a low income (%)\" )",
+    "AVG % LOW INCOME": "CALCULATE ( AVERAGE ( 'view P1 Need'[value] ), 'view P1 Need'[layer] = \"Households with a low income (%)\" )",
+    "P1 rank": "VAR t = CALCULATETABLE ( VALUES ( 'view P1 Need'[district] ), ALLSELECTED ( 'view P1 Need' ), 'view P1 Need'[layer] = \"Households with a low income (%)\" ) RETURN RANKX ( t, CALCULATE ( AVERAGE ( 'view P1 Need'[value] ), 'view P1 Need'[layer] = \"Households with a low income (%)\" ), , DESC, SKIP )"
+   },
+   "description": "Map view for one report page, derived in DAX from the dims - view P1 Need"
+  }
+ ],
+ "pages": [
+  {
+   "name": "1. Where need concentrates",
+   "panel": {
+    "brand": "CITY COUNCIL  |  SOCIAL NEEDS ATLAS",
+    "kicker": "Report 1 of 13",
+    "title": "Where need concentrates",
+    "question": "Which neighborhoods carry the most households on a low income?",
+    "headline": "20 neighborhoods have more than half their households in the lowest 40% of national incomes; Riverside South peaks at 61%.",
+    "cards": [
+     {
+      "measure": "RESIDENTS",
+      "color": "#007f80"
+     },
+     {
+      "measure": "AVG % LOW INCOME",
+      "color": "#ffb81f",
+      "decimals": 0
+     }
+    ],
+    "slicer": {
+     "caption": "FILTER BY CLUSTER",
+     "column": "cluster",
+     "height": 150
+    },
+    "caption": "LOW-INCOME HOUSEHOLDS BY DISTRICT - CLICK TO FILTER",
+    "chart": {
+     "title": "Low-income households (%) by district",
+     "category": "district",
+     "column": "value",
+     "agg": "avg",
+     "valueName": "% low income",
+     "color": "#007f80",
+     "filters": [
+      {
+       "column": "layer",
+       "in": [
+        "Households with a low income (%)"
+       ]
+      }
+     ]
+    },
+    "layers": {
+     "column": "layer",
+     "count": 2
+    }
+   },
+   "visuals": [
+    {
+     "kind": "iconMapPro",
+     "name": "map",
+     "table": "view P1 Need",
+     "id": "row_id",
+     "lat": "lat",
+     "lon": "lon",
+     "size": "size",
+     "wkt": "geom",
+     "tooltips": [
+      {
+       "column": "name",
+       "name": "Name"
+      },
+      {
+       "column": "category",
+       "name": "Type"
+      },
+      {
+       "column": "detail",
+       "name": "Detail"
+      },
+      {
+       "column": "district",
+       "name": "District"
+      },
+      {
+       "column": "neighborhood",
+       "name": "Neighborhood"
+      },
+      {
+       "column": "cluster",
+       "name": "Cluster"
+      }
+     ],
+     "layers": {
+      "wkt": {
+       "showPointsAs": "circle",
+       "includeInZoom": "no",
+       "zIndex": 400,
+       "legendTitle": "Households in the lowest 40% of national incomes (%)",
+       "showInLegend": true,
+       "fillStyle": "solid",
+       "outlineTransparency": 0
+      }
+     },
+     "bindings": [
+      {
+       "object": "wktFormatting",
+       "property": "fillColor",
+       "column": "color",
+       "agg": "min"
+      },
+      {
+       "object": "wktFormatting",
+       "property": "outlineColor",
+       "column": "outline",
+       "agg": "min"
+      },
+      {
+       "object": "wktFormatting",
+       "property": "outlineWidth",
+       "column": "outline_w",
+       "agg": "min"
+      },
+      {
+       "object": "wktFormatting",
+       "property": "fillTransparency",
+       "column": "fill_t",
+       "agg": "min"
+      },
+      {
+       "object": "wktFormatting",
+       "property": "dashArray",
+       "column": "dash",
+       "agg": "min"
+      },
+      {
+       "object": "wktFormatting",
+       "property": "legendDescription",
+       "column": "legend",
+       "agg": "min"
+      },
+      {
+       "object": "wktConfiguration",
+       "property": "allowSelection",
+       "column": "allow_sel",
+       "agg": "min"
+      },
+      {
+       "object": "labels",
+       "property": "labelText",
+       "column": "label",
+       "agg": "min"
+      },
+      {
+       "object": "labels",
+       "property": "fontColor",
+       "column": "label_color",
+       "agg": "min"
+      }
+     ],
+     "objects": {
+      "background": {
+       "mapSource": "iconMap",
+       "iconMapStyle": "custom",
+       "vectorTilesURL": "https://styles.iconmappro.com/styles/dataviz.json",
+       "showSelector": true
+      },
+      "map": {
+       "dataMaxRows": 30000
+      },
+      "zoom": {
+       "autoZoom": false
+      },
+      "defaultZoom": {
+       "defaultLong": -2.6,
+       "defaultLat": 51.45,
+       "defaultZoom": 12.0
+      },
+      "legend": {
+       "enabled": true,
+       "position": "bottom-right",
+       "title": "Legend",
+       "startCollapsed": false,
+       "showLayerTitles": true,
+       "maxCategories": 20,
+       "displayMode": "panel"
+      },
+      "labels": {
+       "show": "yes",
+       "displayContainer": "no",
+       "fontSize": 9,
+       "fontSize2": 9,
+       "fontFamily": "Segoe UI",
+       "fontBold": true,
+       "fontItalic": true,
+       "fontColor": "#014b51",
+       "outlineColor": "#ffffff",
+       "outlineWidth": 1.2,
+       "position": "center",
+       "avoidCollisions": true,
+       "minZoom": 10,
+       "zIndex": 950
+      },
+      "controls": {
+       "zoom": true,
+       "metricScale": true,
+       "imperialScale": false,
+       "lasso": true,
+       "lassoMode": "contain",
+       "searchControl": true,
+       "controlSize": 30,
+       "additionalAttribution": "Example data | Overture"
+      }
+     },
+     "slicerOutput": false
+    }
+   ]
+  }
+ ]
+}

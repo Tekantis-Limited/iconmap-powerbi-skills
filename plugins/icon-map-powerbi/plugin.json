@@ -1,0 +1,17 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "icon-map-powerbi",
+  "description": "Build, edit and verify Power BI reports that use the Icon Map Pro and Icon Map Slicer custom visuals.",
+  "author": {
+    "name": "Tekantis Limited",
+    "url": "https://icon-map.com"
+  },
+  "homepage": "https://icon-map.com",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "keywords": [
+    "power-bi",
+    "pbip",
+    "maps",
+    "icon-map"
+  ]
+}

@@ -1,0 +1,226 @@
+{
+ "name": "Dynamic SVG pattern",
+ "dir": "C:/path/to/out",
+ "dataFolder": "C:/path/to/csv/",
+ "tables": [
+  {
+   "name": "stations",
+   "csv": "stations.csv",
+   "key": "station_id",
+   "types": {
+    "station_id": "string"
+   },
+   "measures": {
+    "Station flights": {
+     "expr": "SUM ( stations[flights] )",
+     "format": "#,0"
+    },
+    "Station badge SVG": "VAR p = DIVIDE ( SUM ( stations[on_time_pct] ), 100 )\nVAR c = IF ( p >= 0.8, \"#36d399\", IF ( p >= 0.6, \"#fbbd23\", \"#f87272\" ) )\nVAR a = p * 2 * PI ()\nRETURN\n    \"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'>\"\n        & \"<circle cx='24' cy='24' r='20' fill='#1d232a' stroke='#3d4451' stroke-width='6'/>\"\n        & \"<path d='M24 4 A20 20 0 \" & IF ( p > 0.5, \"1\", \"0\" ) & \" 1 \" & FORMAT ( 24 + 20 * SIN ( a ), \"0.0\" ) & \" \" & FORMAT ( 24 - 20 * COS ( a ), \"0.0\" )\n        & \"' fill='none' stroke='\" & c & \"' stroke-width='6'/>\"\n        & \"<text x='24' y='29' text-anchor='middle' font-size='13' fill='#ffffff'>\" & FORMAT ( p, \"0%\" ) & \"</text></svg>\"",
+    "Station card SVG": "VAR pts =\n    CONCATENATEX (\n        months,\n        FORMAT ( ( months[month] - 1 ) * 25, \"0\" ) & \",\" & FORMAT ( 70 - months[on_time_pct] * 0.6, \"0.0\" ),\n        \" \",\n        months[month], ASC\n    )\nVAR pct = FORMAT ( AVERAGE ( months[on_time_pct] ), \"0\" ) & \"%\"\nRETURN\n    \"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 80'>\"\n        & \"<polyline fill='none' stroke='#36d399' stroke-width='3' points='\" & pts & \"'/>\"\n        & \"<text x='296' y='78' text-anchor='end' font-size='13' fill='#ffffff'>\" & pct & \" on time, 12 months</text>\"\n        & \"</svg>\"",
+    "Station card text": "FORMAT ( SUM ( stations[flights] ), \"#,0\" ) & \" flights today\""
+   }
+  },
+  {
+   "name": "months",
+   "csv": "months.csv",
+   "types": {
+    "station_id": "string"
+   },
+   "measures": {
+    "On-time %": {
+     "expr": "DIVIDE ( AVERAGE ( months[on_time_pct] ), 100 )",
+     "format": "0%"
+    }
+   }
+  },
+  {
+   "name": "routes",
+   "csv": "routes.csv",
+   "key": "route_id",
+   "types": {
+    "route_id": "string"
+   },
+   "measures": {
+    "Route on-time %": {
+     "expr": "DIVIDE ( AVERAGE ( routes[on_time_pct] ), 100 )",
+     "format": "0%"
+    },
+    "Route origin SVG": "VAR p = AVERAGE ( routes[on_time_pct] )\nVAR c = IF ( p >= 80, \"#36d399\", IF ( p >= 60, \"#fbbd23\", \"#f87272\" ) )\nRETURN\n    \"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='9' fill='\" & c & \"' stroke='#ffffff' stroke-width='2'/></svg>\"",
+    "Route destination SVG": "\"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M3 12 L21 12 M13 4 L21 12 L13 20' fill='none' stroke='#ffffff' stroke-width='3'/></svg>\""
+   }
+  }
+ ],
+ "relationships": [
+  {
+   "from": "months.station_id",
+   "to": "stations.station_id"
+  }
+ ],
+ "pages": [
+  {
+   "name": "Stations",
+   "mapInteraction": "filter",
+   "interactions": [
+    {
+     "from": "station_slicer",
+     "to": "trend",
+     "type": "none"
+    },
+    {
+     "from": "trend",
+     "to": "map",
+     "type": "none"
+    }
+   ],
+   "visuals": [
+    {
+     "kind": "iconMapSlicer",
+     "name": "map",
+     "position": {
+      "x": 0,
+      "y": 0,
+      "width": 1400,
+      "height": 1080
+     },
+     "table": "stations",
+     "id": "station_id",
+     "lat": "lat",
+     "lon": "lon",
+     "wkt": {
+      "measure": "Station badge SVG",
+      "name": "Badge"
+     },
+     "layers": {
+      "images": {
+       "imageWidth": 48,
+       "imageHeight": 48
+      }
+     },
+     "objects": {
+      "map": {
+       "dataMaxRows": 30000
+      },
+      "labels": {
+       "show": "yes",
+       "labelStyle": "glassDark",
+       "labelDisplay": "hover",
+       "pointer": "stem",
+       "stemLength": 28,
+       "fontSize": 18,
+       "fontSize2": 18,
+       "maxWidth": 430,
+       "labelImageHeight": 104,
+       "labelImageLayout": "above",
+       "zIndex": 9999
+      }
+     },
+     "bindings": [
+      {
+       "object": "labels",
+       "property": "labelTitle",
+       "column": "name"
+      },
+      {
+       "object": "labels",
+       "property": "labelText",
+       "measure": "Station card text"
+      },
+      {
+       "object": "labels",
+       "property": "labelImage",
+       "measure": "Station card SVG"
+      }
+     ]
+    },
+    {
+     "kind": "slicer",
+     "name": "station_slicer",
+     "table": "stations",
+     "column": "name",
+     "mode": "Dropdown",
+     "position": {
+      "x": 1420,
+      "y": 20,
+      "width": 480,
+      "height": 80
+     }
+    },
+    {
+     "kind": "lineChart",
+     "name": "trend",
+     "table": "months",
+     "category": "month",
+     "measure": "On-time %",
+     "position": {
+      "x": 1420,
+      "y": 120,
+      "width": 480,
+      "height": 360
+     }
+    }
+   ]
+  },
+  {
+   "name": "Routes",
+   "visuals": [
+    {
+     "kind": "iconMapSlicer",
+     "name": "map",
+     "position": {
+      "x": 0,
+      "y": 0,
+      "width": 1400,
+      "height": 1080
+     },
+     "table": "routes",
+     "id": "route_id",
+     "lat": "from_lat",
+     "lon": "from_lon",
+     "destLat": "to_lat",
+     "destLon": "to_lon",
+     "layers": {
+      "lines": {
+       "linesBehavior": "arc"
+      }
+     },
+     "bindings": [
+      {
+       "object": "linesConfiguration",
+       "property": "imageAtOrigin",
+       "measure": "Route origin SVG"
+      },
+      {
+       "object": "linesConfiguration",
+       "property": "imageAtDestination",
+       "measure": "Route destination SVG"
+      }
+     ]
+    },
+    {
+     "kind": "tableEx",
+     "name": "route_table",
+     "table": "routes",
+     "columns": [
+      {
+       "column": "origin",
+       "agg": "none"
+      },
+      {
+       "column": "dest",
+       "agg": "none"
+      },
+      {
+       "measure": "Route on-time %"
+      }
+     ],
+     "position": {
+      "x": 1420,
+      "y": 20,
+      "width": 480,
+      "height": 600
+     }
+    }
+   ]
+  }
+ ]
+}

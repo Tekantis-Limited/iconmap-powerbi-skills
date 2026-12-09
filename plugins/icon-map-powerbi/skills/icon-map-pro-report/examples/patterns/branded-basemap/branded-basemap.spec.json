@@ -1,0 +1,30 @@
+{
+ "name": "Branded basemap pattern",
+ "about": "Report spec for references/patterns/branded-basemaps.md: the Icon Map 'Light' style recolored to the report's HarbourTeal theme. basemap.json was made with: node scripts/basemap-style.mjs theme light --mode match --theme examples/patterns/branded-basemap/branded-basemap.spec.json --hide pois --name \"Harbour Teal\" --out examples/patterns/branded-basemap/basemap.json. Point dataFolder at this folder and dir at an output folder, then run scripts/new-report.mjs on this file. The At risk color is the theme's warning amber darkened to #b27300 because basemap-style.mjs check found #ffb81f faint on the light land.",
+ "dir": "C:/path/to/out",
+ "dataFolder": "C:/path/to/examples/patterns/branded-basemap/",
+ "theme": { "name": "HarbourTeal", "primary": "#007f80", "deep": "#014b51", "warning": "#ffb81f", "critical": "#da3a2f", "ink": "#1f2a2a" },
+ "tables": [
+  { "name": "sites", "csv": "sites.csv", "key": "site_id", "measures": { "Sites": "COUNTROWS ( sites )", "Total berths": "SUM ( sites[berths] )" } }
+ ],
+ "pages": [
+  {
+   "name": "Harbour",
+   "visuals": [
+    {
+     "kind": "iconMapPro",
+     "name": "map",
+     "position": { "x": 0, "y": 0, "width": 1440, "height": 1080 },
+     "table": "sites", "id": "site_id", "lat": "lat", "lon": "lon", "size": "berths",
+     "tooltips": [ { "column": "name", "name": "Site" }, { "column": "status", "name": "Status" }, { "column": "berths", "agg": "sum", "name": "Berths" } ],
+     "layers": { "circles": { "minSize": 8, "maxSize": 20, "fillTransparency": 0, "outlineColor": "#1f2a2a", "outlineWidth": 1.5 } },
+     "color": { "column": "status_color" },
+     "basemap": { "config": "basemap.json" }
+    },
+    { "kind": "card", "name": "sites_card", "table": "sites", "measure": "Sites", "title": "Sites", "position": { "x": 1460, "y": 20, "width": 440, "height": 120 } },
+    { "kind": "slicer", "name": "status_slicer", "table": "sites", "column": "status", "mode": "VerticalList", "title": "Status", "position": { "x": 1460, "y": 160, "width": 440, "height": 220 } },
+    { "kind": "clusteredBarChart", "name": "berths_by_status", "table": "sites", "category": "status", "measure": "Total berths", "title": "Berths by status", "position": { "x": 1460, "y": 400, "width": 440, "height": 320 } }
+   ]
+  }
+ ]
+}

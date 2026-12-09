@@ -1,0 +1,416 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "ims000000000003dterrain1",
+  "position": {
+    "x": 32,
+    "y": 64,
+    "z": 1000,
+    "height": 600,
+    "width": 1000,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "iconMapSlicer99906171E08E452C9C884530F82BBB86",
+    "query": {
+      "queryState": {
+        "category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Peaks"
+                    }
+                  },
+                  "Property": "PeakID"
+                }
+              },
+              "queryRef": "Peaks.PeakID",
+              "nativeQueryRef": "PeakID",
+              "active": true
+            }
+          ]
+        },
+        "Latitude": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Peaks"
+                        }
+                      },
+                      "Property": "Latitude"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(Peaks.Latitude)",
+              "nativeQueryRef": "Average of Latitude"
+            }
+          ]
+        },
+        "Longitude": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Peaks"
+                        }
+                      },
+                      "Property": "Longitude"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(Peaks.Longitude)",
+              "nativeQueryRef": "Average of Longitude"
+            }
+          ]
+        },
+        "ColumnHeight": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Peaks"
+                        }
+                      },
+                      "Property": "Elevation"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Peaks.Elevation)",
+              "nativeQueryRef": "Sum of Elevation"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "map": [
+        {
+          "properties": {
+            "threeDMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "dataMaxRows": {
+              "expr": {
+                "Literal": {
+                  "Value": "30000L"
+                }
+              }
+            },
+            "engineFirstSeenEmpty": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnConfiguration": [
+        {
+          "properties": {
+            "includeColumnLayer": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "250D"
+                }
+              }
+            },
+            "minHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "maxHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000D"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "FillRule": {
+                      "Input": {
+                        "Aggregation": {
+                          "Expression": {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Entity": "Peaks"
+                                }
+                              },
+                              "Property": "Elevation"
+                            }
+                          },
+                          "Function": 0
+                        }
+                      },
+                      "FillRule": {
+                        "linearGradient3": {
+                          "min": {
+                            "color": {
+                              "Literal": {
+                                "Value": "'#118DFF'"
+                              }
+                            }
+                          },
+                          "mid": {
+                            "color": {
+                              "Literal": {
+                                "Value": "'midColor'"
+                              }
+                            }
+                          },
+                          "max": {
+                            "color": {
+                              "Literal": {
+                                "Value": "'#D64550'"
+                              }
+                            }
+                          },
+                          "nullColoringStrategy": {
+                            "strategy": {
+                              "Literal": {
+                                "Value": "'asZero'"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "terrain": [
+        {
+          "properties": {
+            "terrain": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "source": {
+              "expr": {
+                "Literal": {
+                  "Value": "'iconmap2'"
+                }
+              }
+            },
+            "exaggeration": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "hillshadeOverlay": [
+        {
+          "properties": {
+            "hillshade": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "source": {
+              "expr": {
+                "Literal": {
+                  "Value": "'iconmap2'"
+                }
+              }
+            },
+            "illuminationDirection": {
+              "expr": {
+                "Literal": {
+                  "Value": "156D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "light": [
+        {
+          "properties": {
+            "intensity": {
+              "expr": {
+                "Literal": {
+                  "Value": "7D"
+                }
+              }
+            },
+            "azimuthalAngle": {
+              "expr": {
+                "Literal": {
+                  "Value": "156D"
+                }
+              }
+            },
+            "polarAngle": {
+              "expr": {
+                "Literal": {
+                  "Value": "29D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "mapSource": {
+              "expr": {
+                "Literal": {
+                  "Value": "'iconMap'"
+                }
+              }
+            },
+            "iconmapExtrudeBuildings": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "iconMapShowLabels": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "circlesConfiguration": [
+        {
+          "properties": {
+            "includeCircleLayer": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "zoom": [
+        {
+          "properties": {
+            "autoZoom": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "defaultZoom": [
+        {
+          "properties": {
+            "defaultLat": {
+              "expr": {
+                "Literal": {
+                  "Value": "46.172D"
+                }
+              }
+            },
+            "defaultLong": {
+              "expr": {
+                "Literal": {
+                  "Value": "6.534D"
+                }
+              }
+            },
+            "defaultZoom": {
+              "expr": {
+                "Literal": {
+                  "Value": "10.7D"
+                }
+              }
+            },
+            "defaultPitch": {
+              "expr": {
+                "Literal": {
+                  "Value": "57D"
+                }
+              }
+            },
+            "defaultBearing": {
+              "expr": {
+                "Literal": {
+                  "Value": "46.4D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

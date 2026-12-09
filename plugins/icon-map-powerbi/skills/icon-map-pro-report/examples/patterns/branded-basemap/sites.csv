@@ -1,0 +1,9 @@
+site_id,name,status,status_color,lat,lon,berths
+BRS-01,Cumberland Basin,On track,#007f80,51.4497,-2.6205,40
+BRS-02,Underfall Yard,On track,#007f80,51.4483,-2.6143,25
+BRS-03,Spike Island,At risk,#b27300,51.4466,-2.6031,60
+BRS-04,Bathurst Basin,Late,#da3a2f,51.4482,-2.5946,30
+BRS-05,Temple Quay,On track,#007f80,51.4507,-2.5815,45
+BRS-06,Narrow Quay,At risk,#b27300,51.4503,-2.5970,20
+BRS-07,Wapping Wharf,On track,#007f80,51.4474,-2.5976,35
+BRS-08,Hotwells Pontoon,Late,#da3a2f,51.4489,-2.6170,15

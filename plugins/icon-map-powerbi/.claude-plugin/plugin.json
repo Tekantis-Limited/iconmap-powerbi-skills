@@ -1,0 +1,16 @@
+{
+  "name": "icon-map-powerbi",
+  "displayName": "Icon Map for Power BI",
+  "description": "Build, edit and verify Power BI reports that use the Icon Map Pro and Icon Map Slicer custom visuals.",
+  "author": {
+    "name": "Tekantis Limited",
+    "url": "https://icon-map.com"
+  },
+  "homepage": "https://icon-map.com",
+  "keywords": [
+    "power-bi",
+    "pbip",
+    "maps",
+    "icon-map"
+  ]
+}

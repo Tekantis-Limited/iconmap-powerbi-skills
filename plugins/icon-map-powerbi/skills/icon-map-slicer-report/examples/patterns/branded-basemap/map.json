@@ -1,0 +1,350 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "map",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "height": 1080,
+    "width": 1440,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "iconMapSlicer99906171E08E452C9C884530F82BBB86",
+    "query": {
+      "queryState": {
+        "category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sites"
+                    }
+                  },
+                  "Property": "site_id"
+                }
+              },
+              "queryRef": "sites.site_id",
+              "nativeQueryRef": "site_id",
+              "active": true
+            }
+          ]
+        },
+        "Latitude": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "sites"
+                        }
+                      },
+                      "Property": "lat"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(sites.lat)",
+              "nativeQueryRef": "Avg of lat"
+            }
+          ]
+        },
+        "Longitude": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "sites"
+                        }
+                      },
+                      "Property": "lon"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(sites.lon)",
+              "nativeQueryRef": "Avg of lon"
+            }
+          ]
+        },
+        "Size": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "sites"
+                        }
+                      },
+                      "Property": "berths"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(sites.berths)",
+              "nativeQueryRef": "Sum of berths"
+            }
+          ]
+        },
+        "tooltip": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "sites"
+                        }
+                      },
+                      "Property": "name"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Min(sites.name)",
+              "nativeQueryRef": "Site",
+              "displayName": "Site"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "sites"
+                        }
+                      },
+                      "Property": "status"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Min(sites.status)",
+              "nativeQueryRef": "Status",
+              "displayName": "Status"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "sites"
+                        }
+                      },
+                      "Property": "berths"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(sites.berths)",
+              "nativeQueryRef": "Berths",
+              "displayName": "Berths"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "sites"
+                      }
+                    },
+                    "Property": "lon"
+                  }
+                },
+                "Function": 1
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "circlesConfiguration": [
+        {
+          "properties": {
+            "includeCircleLayer": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "minSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8L"
+                }
+              }
+            },
+            "maxSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "20L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "circlesFormatting": [
+        {
+          "properties": {
+            "fillTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0L"
+                }
+              }
+            },
+            "outlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1f2a2a'"
+                    }
+                  }
+                }
+              }
+            },
+            "outlineWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "1.5D"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "sites"
+                            }
+                          },
+                          "Property": "status_color"
+                        }
+                      },
+                      "Function": 3
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "map": [
+        {
+          "properties": {
+            "dataMaxRows": {
+              "expr": {
+                "Literal": {
+                  "Value": "30000L"
+                }
+              }
+            },
+            "engineFirstSeenEmpty": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "basemaps": [
+        {
+          "properties": {
+            "config": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"v\":1,\"active\":\"iconmap-csujjs\",\"entries\":[{\"id\":\"iconmap-csujjs\",\"name\":\"Harbour Teal\",\"source\":{\"kind\":\"iconMap\",\"url\":\"https://styles.iconmappro.com/styles/light.json\",\"flags\":{\"multilanguage\":\"true\",\"buildingheight\":\"true\"}},\"attribution\":\"&copy; <a href='https://www.tekantis.com'>Tekantis</a> | <a href='https://github.com/protomaps/basemaps'>Protomaps</a> | &copy; <a href='http://www.openstreetmap.org/copyright'>OpenStreetMap</a>\",\"patch\":{\"root\":{\"set\":{},\"del\":[]},\"layers\":[{\"$\":\"background\",\"set\":{\"paint.background-color\":\"#eaefee\"}},{\"$\":\"earth\",\"set\":{\"paint.fill-color\":\"#f4f8f8\"}},{\"$\":\"landcover\",\"set\":{\"paint.fill-color\":[\"match\",[\"get\",\"kind\"],\"grassland\",\"rgb(225, 246, 231)\",\"barren\",\"rgb(240, 248, 248)\",\"urban_area\",\"rgb(233, 241, 241)\",\"farmland\",\"rgb(233, 242, 242)\",\"glacier\",\"rgb(245, 254, 254)\",\"scrub\",\"rgb(228, 249, 234)\",\"rgb(228, 237, 237)\"]}},{\"$\":\"landuse_park\",\"set\":{\"paint.fill-color\":[\"case\",[\"in\",[\"get\",\"kind\"],[\"literal\",[\"national_park\",\"park\",\"cemetery\",\"protected_area\",\"nature_reserve\",\"forest\",\"golf_course\"]]],\"#d0e5d6\",[\"in\",[\"get\",\"kind\"],[\"literal\",[\"wood\",\"nature_reserve\",\"forest\"]]],\"#d2e7d8\",[\"in\",[\"get\",\"kind\"],[\"literal\",[\"scrub\",\"grassland\",\"grass\"]]],\"#d0e5d6\",[\"in\",[\"get\",\"kind\"],[\"literal\",[\"glacier\"]]],\"#e9f2f2\",[\"in\",[\"get\",\"kind\"],[\"literal\",[\"sand\"]]],\"#e6eeee\",[\"in\",[\"get\",\"kind\"],[\"literal\",[\"military\",\"naval_base\",\"airfield\"]]],\"#e1eae9\",\"#def3e4\"]}},{\"$\":\"landuse_urban_green\",\"set\":{\"paint.fill-color\":\"#d0e5d6\"}},{\"$\":\"landuse_hospital\",\"set\":{\"paint.fill-color\":\"#e4edec\"}},{\"$\":\"landuse_industrial\",\"set\":{\"paint.fill-color\":\"#e3ebeb\"}},{\"$\":\"landuse_school\",\"set\":{\"paint.fill-color\":\"#e5eeee\"}},{\"$\":\"landuse_beach\",\"set\":{\"paint.fill-color\":\"#e7f0f0\"}},{\"$\":\"landuse_zoo\",\"set\":{\"paint.fill-color\":\"#e1eae9\"}},{\"$\":\"landuse_aerodrome\",\"set\":{\"paint.fill-color\":\"#e2eaea\"}},{\"$\":\"roads_runway\",\"set\":{\"paint.line-color\":\"#e9f2f1\"}},{\"$\":\"roads_taxiway\",\"set\":{\"paint.line-color\":\"#e9f2f1\"}},{\"$\":\"landuse_runway\",\"set\":{\"paint.fill-color\":\"#e9f2f1\"}},{\"$\":\"water\",\"set\":{\"paint.fill-color\":\"#b8d9d8\"}},{\"$\":\"water_stream\",\"set\":{\"paint.line-color\":\"#b8d9d8\"}},{\"$\":\"water_river\",\"set\":{\"paint.line-color\":\"#b8d9d8\"}},{\"$\":\"landuse_pedestrian\",\"set\":{\"paint.fill-color\":\"#e6eeee\"}},{\"$\":\"landuse_pier\",\"set\":{\"paint.fill-color\":\"#f4f9f9\"}},{\"$\":\"roads_tunnels_other_casing\",\"set\":{\"paint.line-color\":\"#d5dcdc\"}},{\"$\":\"roads_tunnels_minor_casing\",\"set\":{\"paint.line-color\":\"#d5dcdc\"}},{\"$\":\"roads_tunnels_link_casing\",\"set\":{\"paint.line-color\":\"#d5dcdc\"}},{\"$\":\"roads_tunnels_major_casing\",\"set\":{\"paint.line-color\":\"#d5dcdc\"}},{\"$\":\"roads_tunnels_highway_casing\",\"set\":{\"paint.line-color\":\"#d5dcdc\"}},{\"$\":\"roads_tunnels_other\",\"set\":{\"paint.line-color\":\"#e1e5e4\"}},{\"$\":\"roads_tunnels_minor\",\"set\":{\"paint.line-color\":\"#f2f2f2\"}},{\"$\":\"roads_tunnels_link\",\"set\":{\"paint.line-color\":\"#f2f2f2\"}},{\"$\":\"roads_tunnels_major\",\"set\":{\"paint.line-color\":\"#f2f2f2\"}},{\"$\":\"roads_tunnels_highway\",\"set\":{\"paint.line-color\":\"#c7e2e1\"}},{\"$\":\"buildings\",\"set\":{\"paint.fill-color\":\"#e0e6e6\"}},{\"$\":\"roads_pier\",\"set\":{\"paint.line-color\":\"#f4f9f9\"}},{\"$\":\"roads_minor_service_casing\",\"set\":{\"paint.line-color\":\"#d5dcdc\"}},{\"$\":\"roads_minor_casing\",\"set\":{\"paint.line-color\":\"#d5dcdc\"}},{\"$\":\"roads_link_casing\",\"set\":{\"paint.line-color\":\"#d5dcdc\"}},{\"$\":\"roads_major_casing_late\",\"set\":{\"paint.line-color\":\"#d5dcdc\"}},{\"$\":\"roads_highway_casing_late\",\"set\":{\"paint.line-color\":\"#d5dcdc\"}},{\"$\":\"roads_other\",\"set\":{\"paint.line-color\":\"#ecf0f0\"}},\"roads_link\",{\"$\":\"roads_minor_service\",\"set\":{\"paint.line-color\":\"#fdfdfd\"}},{\"$\":\"roads_minor\",\"set\":{\"paint.line-color\":[\"interpolate\",[\"exponential\",1.6],[\"zoom\"],11,\"#fdfdfd\",16,\"#ffffff\"]}},{\"$\":\"roads_major_casing_early\",\"set\":{\"paint.line-color\":\"#d5dcdc\"}},\"roads_major\",{\"$\":\"roads_highway_casing_early\",\"set\":{\"paint.line-color\":\"#d5dcdc\"}},{\"$\":\"roads_highway\",\"set\":{\"paint.line-color\":\"#dcf7f7\"}},{\"$\":\"roads_rail\",\"set\":{\"paint.line-color\":\"#9ea7a6\"}},{\"$\":\"boundaries_country\",\"set\":{\"paint.line-color\":\"#8b9393\"}},{\"$\":\"boundaries\",\"set\":{\"paint.line-color\":\"#8b9393\"}},{\"$\":\"roads_bridges_other_casing\",\"set\":{\"paint.line-color\":\"#d5dcdc\"}},{\"$\":\"roads_bridges_link_casing\",\"set\":{\"paint.line-color\":\"#d5dcdc\"}},{\"$\":\"roads_bridges_minor_casing\",\"set\":{\"paint.line-color\":\"#d5dcdc\"}},{\"$\":\"roads_bridges_major_casing\",\"set\":{\"paint.line-color\":\"#d5dcdc\"}},{\"$\":\"roads_bridges_other\",\"set\":{\"paint.line-color\":\"#ecf0f0\"}},\"roads_bridges_minor\",\"roads_bridges_link\",{\"$\":\"roads_bridges_major\",\"set\":{\"paint.line-color\":\"#ffffff\"}},{\"$\":\"roads_bridges_highway_casing\",\"set\":{\"paint.line-color\":\"#d5dcdc\"}},{\"$\":\"roads_bridges_highway\",\"set\":{\"paint.line-color\":\"#dcf7f7\"}},{\"$\":\"water_waterway_label\",\"set\":{\"paint.text-color\":\"#356e6e\"}},{\"$\":\"roads_labels_minor\",\"set\":{\"paint.text-color\":\"#6b7474\",\"paint.text-halo-color\":\"#f1f6f6\"}},{\"$\":\"water_label_ocean\",\"set\":{\"paint.text-color\":\"#356e6e\"}},{\"$\":\"water_label_lakes\",\"set\":{\"paint.text-color\":\"#356e6e\"}},{\"$\":\"roads_labels_major\",\"set\":{\"paint.text-color\":\"#6c7575\",\"paint.text-halo-color\":\"#f1f6f6\"}},{\"$\":\"pois\",\"set\":{\"paint.text-color\":[\"case\",[\"in\",[\"get\",\"kind\"],[\"literal\",[\"beach\",\"forest\",\"marina\",\"park\",\"peak\",\"zoo\",\"garden\",\"bench\"]]],\"#576060\",[\"in\",[\"get\",\"kind\"],[\"literal\",[\"aerodrome\",\"station\",\"bus_stop\",\"ferry_terminal\"]]],\"#525c5c\",[\"in\",[\"get\",\"kind\"],[\"literal\",[\"stadium\",\"university\",\"library\",\"school\",\"animal\",\"toilets\",\"drinking_water\"]]],\"#525b5b\",\"#8b9595\"],\"layout.visibility\":\"none\"}},{\"$\":\"places_subplace\",\"set\":{\"paint.text-color\":\"#1f2a2a\",\"paint.text-halo-color\":\"#f1f6f6\"}},{\"$\":\"places_locality\",\"set\":{\"paint.text-color\":\"#0b1515\",\"paint.text-halo-color\":\"#f1f6f6\"}},{\"$\":\"places_region\",\"set\":{\"paint.text-color\":\"#2d3838\",\"paint.text-halo-color\":\"#f1f6f6\"}},{\"$\":\"places_country\",\"set\":{\"paint.text-color\":\"#273232\"}}]}}]}'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "keepLayerOrder": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,283 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "ims000000000vectortiles1",
+  "position": {
+    "x": 32,
+    "y": 64,
+    "z": 1000,
+    "height": 540,
+    "width": 800,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "iconMapProE938B1CED4834168A55864E1F8E7242E",
+    "query": {
+      "queryState": {
+        "category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Parcels"
+                    }
+                  },
+                  "Property": "UPRN"
+                }
+              },
+              "queryRef": "Parcels.UPRN",
+              "nativeQueryRef": "UPRN",
+              "active": true
+            }
+          ]
+        },
+        "featureRef": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Parcels"
+                        }
+                      },
+                      "Property": "UPRN"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "CountNonNull(Parcels.UPRN)",
+              "nativeQueryRef": "UPRN"
+            }
+          ]
+        },
+        "Size": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Parcels"
+                        }
+                      },
+                      "Property": "Score"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Parcels.Score)",
+              "nativeQueryRef": "Sum of Score"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vectorTileConfiguration": [
+        {
+          "properties": {
+            "includeVectorTileLayer": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "pmtiles": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "vectorTileURL1": {
+              "expr": {
+                "Literal": {
+                  "Value": "'https://example.com/parcels.pmtiles'"
+                }
+              }
+            },
+            "layerName": {
+              "expr": {
+                "Literal": {
+                  "Value": "'parcels'"
+                }
+              }
+            },
+            "matchSpecificProperty": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "propertyToMatch1": {
+              "expr": {
+                "Literal": {
+                  "Value": "'uprn'"
+                }
+              }
+            },
+            "zIndex": {
+              "expr": {
+                "Literal": {
+                  "Value": "700D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "vectorTileFormatting": [
+        {
+          "properties": {
+            "fillTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "30D"
+                }
+              }
+            },
+            "outlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#333333'"
+                    }
+                  }
+                }
+              }
+            },
+            "outlineWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.5D"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "FillRule": {
+                      "Input": {
+                        "Aggregation": {
+                          "Expression": {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Entity": "Parcels"
+                                }
+                              },
+                              "Property": "Score"
+                            }
+                          },
+                          "Function": 0
+                        }
+                      },
+                      "FillRule": {
+                        "linearGradient3": {
+                          "min": {
+                            "color": {
+                              "Literal": {
+                                "Value": "'#118DFF'"
+                              }
+                            }
+                          },
+                          "mid": {
+                            "color": {
+                              "Literal": {
+                                "Value": "'midColor'"
+                              }
+                            }
+                          },
+                          "max": {
+                            "color": {
+                              "Literal": {
+                                "Value": "'#D64550'"
+                              }
+                            }
+                          },
+                          "nullColoringStrategy": {
+                            "strategy": {
+                              "Literal": {
+                                "Value": "'asZero'"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "circlesConfiguration": [
+        {
+          "properties": {
+            "includeCircleLayer": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "map": [
+        {
+          "properties": {
+            "dataMaxRows": {
+              "expr": {
+                "Literal": {
+                  "Value": "30000L"
+                }
+              }
+            },
+            "engine": {
+              "expr": {
+                "Literal": {
+                  "Value": "'maplibre'"
+                }
+              }
+            },
+            "engineFirstSeenEmpty": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

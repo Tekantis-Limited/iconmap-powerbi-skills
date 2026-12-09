@@ -1,0 +1,13 @@
+id,model,lon,lat,heading,scale,elevation,site,floors,color
+office-1,glass-office,0.03500,51.50620,15,1,0,Office,8,
+shed-1,warehouse,0.03720,51.50540,105,1,0,Logistics,,
+truck-1,truck,0.03650,51.50500,15,1,0,Logistics,,
+truck-2,truck,0.03690,51.50495,15,1,0,Logistics,,
+box-1,shipping-container,0.03820,51.50490,105,1,0,Yard,,#b5523b
+box-2,shipping-container,0.03820,51.50490,105,1,2.59,Yard,,#2f6fb0
+box-3,shipping-container,0.03826,51.50484,105,1,0,Yard,,#3f8f5f
+tank-1,storage-tank,0.03880,51.50600,0,1,0,Yard,,
+jet-1,aircraft-widebody,0.03400,51.50480,75,1,0,Apron,,
+staff-1,person,0.03560,51.50585,0,1,0,Office,,
+staff-2,person,0.03563,51.50587,0,1,0,Office,,
+staff-3,person,0.03566,51.50584,0,1,0,Office,,

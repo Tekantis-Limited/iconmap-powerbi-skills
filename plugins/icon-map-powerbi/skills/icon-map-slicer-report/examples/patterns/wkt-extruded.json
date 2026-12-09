@@ -1,0 +1,272 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "ims00000000wktextruded1",
+  "position": {
+    "x": 32,
+    "y": 64,
+    "z": 1000,
+    "height": 600,
+    "width": 1000,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "iconMapSlicer99906171E08E452C9C884530F82BBB86",
+    "query": {
+      "queryState": {
+        "category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Buildings"
+                    }
+                  },
+                  "Property": "BuildingID"
+                }
+              },
+              "queryRef": "Buildings.BuildingID",
+              "nativeQueryRef": "BuildingID",
+              "active": true
+            }
+          ]
+        },
+        "imageWKT": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Buildings"
+                        }
+                      },
+                      "Property": "Footprint"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "CountNonNull(Buildings.Footprint)",
+              "nativeQueryRef": "Footprint"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "map": [
+        {
+          "properties": {
+            "threeDMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "dataMaxRows": {
+              "expr": {
+                "Literal": {
+                  "Value": "30000L"
+                }
+              }
+            },
+            "engineFirstSeenEmpty": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "wktConfiguration": [
+        {
+          "properties": {
+            "includeWktLayer": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "zIndex": {
+              "expr": {
+                "Literal": {
+                  "Value": "900D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "wktFormatting": [
+        {
+          "properties": {
+            "fillStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'solid'"
+                }
+              }
+            },
+            "fillTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "outlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#333333'"
+                    }
+                  }
+                }
+              }
+            },
+            "outlineWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.5D"
+                }
+              }
+            },
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#7AA8C7'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "extrusionAmount": {
+              "expr": {
+                "FillRule": {
+                  "Input": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Buildings"
+                            }
+                          },
+                          "Property": "Height"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "FillRule": {
+                    "linearGradient2": {
+                      "min": {
+                        "color": {
+                          "Literal": {
+                            "Value": "'0'"
+                          }
+                        }
+                      },
+                      "max": {
+                        "color": {
+                          "Literal": {
+                            "Value": "'500'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "light": [
+        {
+          "properties": {
+            "intensity": {
+              "expr": {
+                "Literal": {
+                  "Value": "5D"
+                }
+              }
+            },
+            "azimuthalAngle": {
+              "expr": {
+                "Literal": {
+                  "Value": "210D"
+                }
+              }
+            },
+            "polarAngle": {
+              "expr": {
+                "Literal": {
+                  "Value": "40D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "circlesConfiguration": [
+        {
+          "properties": {
+            "includeCircleLayer": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "defaultZoom": [
+        {
+          "properties": {
+            "defaultPitch": {
+              "expr": {
+                "Literal": {
+                  "Value": "55D"
+                }
+              }
+            },
+            "defaultBearing": {
+              "expr": {
+                "Literal": {
+                  "Value": "30D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

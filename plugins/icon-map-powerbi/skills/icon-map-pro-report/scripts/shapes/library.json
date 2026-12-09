@@ -1,0 +1,130 @@
+{
+ "about": "Starter library for extrude-shapes.mjs. Local metres: x forward (along the placement heading), y to the left, origin = the placement point. base/top are heights in metres; numbers may be expressions over the model's params. Copy this file and add your own models; see references/patterns/extruded-3d-shapes.md. Copyright (c) 2026 Tekantis Limited. All rights reserved.",
+ "models": {
+  "glass-office": {
+   "description": "Office block: a solid ground floor (base_height tall), a clear curtain wall above with the floor slabs and a solid core visible through it, and a roof. Origin = footprint centre.",
+   "params": { "length": 40, "width": 24, "floors": 6, "floor_height": 3.6, "base_height": 4.5, "height": "base_height + (floors - 1) * floor_height", "glass": 55, "wall": "#c9ced6", "glazing": "#8fc4e8", "slab": "#e6e8ec", "roof": "#b9bec7" },
+   "parts": [
+    { "name": "ground slab", "shape": { "box": { "length": "length", "width": "width" } }, "base": 0, "top": 0.2, "color": "$slab" },
+    { "name": "base band", "shape": { "ring": { "outer": { "box": { "length": "length", "width": "width" } }, "thickness": 0.4 } }, "base": 0, "top": "base_height", "color": "$wall" },
+    { "name": "curtain wall", "shape": { "ring": { "outer": { "box": { "length": "length", "width": "width" } }, "thickness": 0.3 } }, "base": "base_height", "top": "height", "color": "$glazing", "transparency": "glass" },
+    { "name": "floor slab", "repeat": { "count": "floors - 1", "var": "k" }, "shape": { "box": { "length": "length - 0.8", "width": "width - 0.8" } }, "base": "base_height + k * floor_height - 0.3", "top": "base_height + k * floor_height", "color": "$slab" },
+    { "name": "core", "shape": { "box": { "length": "min(length, width) * 0.3", "width": "min(length, width) * 0.3" } }, "base": 0, "top": "height", "color": "$wall" },
+    { "name": "roof", "shape": { "box": { "length": "length", "width": "width" } }, "base": "height - 0.3", "top": "height + 0.2", "color": "$roof" }
+   ]
+  },
+  "warehouse": {
+   "description": "Portal-frame shed with loading doors along the front (+y) side. Origin = footprint centre.",
+   "params": { "length": 80, "width": 40, "height": 11, "doors": 6, "body": "#d4d7dc", "roof": "#a9afb8", "door": "#6b7480" },
+   "parts": [
+    { "name": "body", "shape": { "box": { "length": "length", "width": "width" } }, "base": 0, "top": "height", "color": "$body" },
+    { "name": "roof", "shape": { "box": { "length": "length + 0.6", "width": "width + 0.6" } }, "base": "height", "top": "height + 0.6", "color": "$roof" },
+    { "name": "door", "repeat": { "count": "doors", "var": "i" }, "shape": { "box": { "cx": "-length / 2 + (i + 0.5) * length / doors", "cy": "width / 2 + 0.1", "length": 4, "width": 0.3 } }, "base": 0, "top": 4.5, "color": "$door" }
+   ]
+  },
+  "storage-tank": {
+   "description": "Vertical cylindrical tank with a raised roof. Origin = tank centre.",
+   "params": { "radius": 12, "height": 14, "shell": "#e8e8e8", "roof": "#cfd3d8" },
+   "parts": [
+    { "name": "shell", "shape": { "cylinder": { "radius": "radius", "segments": 32 } }, "base": 0, "top": "height", "color": "$shell" },
+    { "name": "roof", "shape": { "cylinder": { "radius": "radius * 0.85", "segments": 32 } }, "base": "height", "top": "height + radius * 0.1", "color": "$roof" }
+   ]
+  },
+  "silo": {
+   "description": "Grain or cement silo: a tall cylinder with a stepped top. Origin = silo centre.",
+   "params": { "radius": 4, "height": 25, "body": "#dcdfe3", "top": "#b9bec7" },
+   "parts": [
+    { "name": "body", "shape": { "cylinder": { "radius": "radius", "segments": 24 } }, "base": 0, "top": "height", "color": "$body" },
+    { "name": "cap", "shape": { "cylinder": { "radius": "radius * 0.6", "segments": 24 } }, "base": "height", "top": "height + radius * 0.4", "color": "$top" },
+    { "name": "vent", "shape": { "cylinder": { "radius": "radius * 0.2", "segments": 12 } }, "base": "height + radius * 0.4", "top": "height + radius * 0.7", "color": "$top" }
+   ]
+  },
+  "wind-turbine-tower": {
+   "description": "Turbine tower, nacelle and hub (no blades). Heading = the direction the rotor faces. Origin = tower centre.",
+   "params": { "hub_height": 90, "tower_radius": 2.2, "nacelle_length": 12, "nacelle_width": 4, "tower": "#eef0f3", "nacelle": "#dcdfe3" },
+   "parts": [
+    { "name": "tower", "shape": { "cylinder": { "radius": "tower_radius", "segments": 20 } }, "base": 0, "top": "hub_height - nacelle_width / 2", "color": "$tower" },
+    { "name": "nacelle", "shape": { "box": { "cx": "-nacelle_length * 0.3", "length": "nacelle_length", "width": "nacelle_width" } }, "base": "hub_height - nacelle_width / 2", "top": "hub_height + nacelle_width / 2", "color": "$nacelle" },
+    { "name": "hub", "shape": { "cylinder": { "cx": "nacelle_length * 0.2 + 1.2", "radius": 1.6, "segments": 12 } }, "base": "hub_height - 1.6", "top": "hub_height + 1.6", "color": "$nacelle" }
+   ]
+  },
+  "truck": {
+   "description": "Articulated lorry: cab, trailer and wheel sets. Heading = direction of travel. Origin = front bumper centre.",
+   "params": { "trailer_length": 13.6, "cab": "#2f6fb0", "trailer": "#e6e8ec", "wheel": "#2a2e35" },
+   "parts": [
+    { "name": "cab", "shape": { "box": { "cx": -1.3, "length": 2.4, "width": 2.5 } }, "base": 0.6, "top": 3.4, "color": "$cab" },
+    { "name": "chassis", "shape": { "box": { "cx": -2.8, "length": 2.6, "width": 2.2 } }, "base": 0.5, "top": 1.1, "color": "$wheel" },
+    { "name": "trailer", "shape": { "box": { "cx": "-3.2 - trailer_length / 2", "length": "trailer_length", "width": 2.55 } }, "base": 1.1, "top": 4.0, "color": "$trailer" },
+    { "name": "front wheels", "shape": { "box": { "cx": -1.6, "length": 1.0, "width": 2.5 } }, "base": 0, "top": 1.0, "color": "$wheel" },
+    { "name": "drive wheels", "shape": { "box": { "cx": -3.6, "length": 1.0, "width": 2.5 } }, "base": 0, "top": 1.0, "color": "$wheel" },
+    { "name": "trailer wheels", "repeat": { "count": 3, "var": "i" }, "shape": { "box": { "cx": "-3.2 - trailer_length + 1.3 + i * 1.35", "length": 1.0, "width": 2.5 } }, "base": 0, "top": 1.0, "color": "$wheel" }
+   ]
+  },
+  "bus": {
+   "description": "Single-deck bus with a glazed window band. Heading = direction of travel. Origin = vehicle centre.",
+   "params": { "length": 12, "body": "#c8102e", "glass": "#8fc4e8", "roof": "#e6e8ec" },
+   "parts": [
+    { "name": "lower body", "shape": { "box": { "length": "length", "width": 2.55 } }, "base": 0.35, "top": 1.2, "color": "$body" },
+    { "name": "windows", "shape": { "ring": { "outer": { "box": { "length": "length", "width": 2.55 } }, "thickness": 0.08 } }, "base": 1.2, "top": 2.55, "color": "$glass", "transparency": 45 },
+    { "name": "seats", "shape": { "box": { "length": "length - 1", "width": 1.8 } }, "base": 0.35, "top": 1.5, "color": "#3a4264" },
+    { "name": "roof", "shape": { "box": { "length": "length", "width": 2.55 } }, "base": 2.55, "top": 3.1, "color": "$roof" },
+    { "name": "wheels", "shape": { "box": { "cx": "length * 0.3", "length": 1.0, "width": 2.5 } }, "base": 0, "top": 0.9, "color": "#2a2e35" },
+    { "name": "rear wheels", "shape": { "box": { "cx": "-length * 0.25", "length": 1.0, "width": 2.5 } }, "base": 0, "top": 0.9, "color": "#2a2e35" }
+   ]
+  },
+  "shipping-container": {
+   "description": "ISO container (40 ft by default; set length 6.06 for 20 ft). Stack with elevation 2.59, 5.18, ... Origin = centre.",
+   "params": { "length": 12.19, "color": "#b5523b" },
+   "parts": [
+    { "name": "box", "shape": { "box": { "length": "length", "width": 2.44 } }, "base": 0, "top": 2.59, "color": "$color" }
+   ]
+  },
+  "aircraft-narrowbody": {
+   "description": "Single-aisle jet (A320 / 737 class): fuselage, swept wings, tailplane, fin and two engines. Heading = the way the nose points. Origin = the nose.",
+   "params": { "length": 37.6, "span": 35.8, "fin_height": 11.8, "w": "min(7.1, max(3.9, 0.085 * length))", "half": "w / 2", "belly": "0.55 * w", "sweep": 0.6, "rootx": "-0.36 * length", "chord": "0.2 * length", "hs": "0.18 * span", "body": "#f2f4f7", "wing": "#c9ced6", "fin": "#9aa3b0", "engine": "#8a929e" },
+   "parts": [
+    { "name": "fuselage", "shape": { "polygon": { "points": [[0, 0], ["-0.04 * length", "half * 0.75"], ["-0.10 * length", "half"], ["-0.78 * length", "half"], ["-0.97 * length", "half * 0.35"], ["-length", 0], ["-0.97 * length", "-half * 0.35"], ["-0.78 * length", "-half"], ["-0.10 * length", "-half"], ["-0.04 * length", "-half * 0.75"]] } }, "base": "belly", "top": "belly + w", "color": "$body" },
+    { "name": "wings", "shape": { "polygon": { "points": [["rootx", "half"], ["rootx - span / 2 * sweep", "span / 2"], ["rootx - span / 2 * sweep - 0.045 * length", "span / 2"], ["rootx - chord", "half"], ["rootx - chord", "-half"], ["rootx - span / 2 * sweep - 0.045 * length", "-span / 2"], ["rootx - span / 2 * sweep", "-span / 2"], ["rootx", "-half"]] } }, "base": "belly + 0.4", "top": "belly + 1.2", "color": "$wing" },
+    { "name": "tailplane", "shape": { "polygon": { "points": [["-0.86 * length", 0.3], ["-0.86 * length - hs * sweep", "hs"], ["-0.86 * length - hs * sweep - 0.04 * length", "hs"], ["-0.97 * length", 0.3], ["-0.97 * length", -0.3], ["-0.86 * length - hs * sweep - 0.04 * length", "-hs"], ["-0.86 * length - hs * sweep", "-hs"], ["-0.86 * length", -0.3]] } }, "base": "belly + w - 0.6", "top": "belly + w", "color": "$wing" },
+    { "name": "fin", "shape": { "box": { "cx": "-0.8975 * length", "length": "0.195 * length", "width": 0.7 } }, "base": "belly + w - 0.2", "top": "fin_height", "color": "$fin" },
+    { "name": "engine left", "shape": { "box": { "cx": "rootx - 0.16 * span * sweep + 0.0225 * length", "cy": "0.16 * span", "length": "0.075 * length", "width": 2.8 } }, "base": "belly - 1.6", "top": "belly + 1.0", "color": "$engine" },
+    { "name": "engine right", "shape": { "box": { "cx": "rootx - 0.16 * span * sweep + 0.0225 * length", "cy": "-0.16 * span", "length": "0.075 * length", "width": 2.8 } }, "base": "belly - 1.6", "top": "belly + 1.0", "color": "$engine" }
+   ]
+  },
+  "aircraft-widebody": {
+   "description": "Twin-aisle jet (A330 / 787 class): the narrowbody's parts at widebody dimensions. Heading = the way the nose points. Origin = the nose.",
+   "params": { "length": 63.7, "span": 60.3, "fin_height": 16.8, "w": "min(7.1, max(3.9, 0.085 * length))", "half": "w / 2", "belly": "0.55 * w", "sweep": 0.6, "rootx": "-0.36 * length", "chord": "0.2 * length", "hs": "0.18 * span", "body": "#f2f4f7", "wing": "#c9ced6", "fin": "#9aa3b0", "engine": "#8a929e" },
+   "parts": [
+    { "name": "fuselage", "shape": { "polygon": { "points": [[0, 0], ["-0.04 * length", "half * 0.75"], ["-0.10 * length", "half"], ["-0.78 * length", "half"], ["-0.97 * length", "half * 0.35"], ["-length", 0], ["-0.97 * length", "-half * 0.35"], ["-0.78 * length", "-half"], ["-0.10 * length", "-half"], ["-0.04 * length", "-half * 0.75"]] } }, "base": "belly", "top": "belly + w", "color": "$body" },
+    { "name": "wings", "shape": { "polygon": { "points": [["rootx", "half"], ["rootx - span / 2 * sweep", "span / 2"], ["rootx - span / 2 * sweep - 0.045 * length", "span / 2"], ["rootx - chord", "half"], ["rootx - chord", "-half"], ["rootx - span / 2 * sweep - 0.045 * length", "-span / 2"], ["rootx - span / 2 * sweep", "-span / 2"], ["rootx", "-half"]] } }, "base": "belly + 0.4", "top": "belly + 1.2", "color": "$wing" },
+    { "name": "tailplane", "shape": { "polygon": { "points": [["-0.86 * length", 0.3], ["-0.86 * length - hs * sweep", "hs"], ["-0.86 * length - hs * sweep - 0.04 * length", "hs"], ["-0.97 * length", 0.3], ["-0.97 * length", -0.3], ["-0.86 * length - hs * sweep - 0.04 * length", "-hs"], ["-0.86 * length - hs * sweep", "-hs"], ["-0.86 * length", -0.3]] } }, "base": "belly + w - 0.6", "top": "belly + w", "color": "$wing" },
+    { "name": "fin", "shape": { "box": { "cx": "-0.8975 * length", "length": "0.195 * length", "width": 0.7 } }, "base": "belly + w - 0.2", "top": "fin_height", "color": "$fin" },
+    { "name": "engine left", "shape": { "box": { "cx": "rootx - 0.16 * span * sweep + 0.0225 * length", "cy": "0.16 * span", "length": "0.075 * length", "width": 2.8 } }, "base": "belly - 1.6", "top": "belly + 1.0", "color": "$engine" },
+    { "name": "engine right", "shape": { "box": { "cx": "rootx - 0.16 * span * sweep + 0.0225 * length", "cy": "-0.16 * span", "length": "0.075 * length", "width": 2.8 } }, "base": "belly - 1.6", "top": "belly + 1.0", "color": "$engine" }
+   ]
+  },
+  "person": {
+   "description": "A standing figure, 1.72 m. Place many (queues, crowds) with elevation for upper floors. Origin = feet.",
+   "params": { "height": 1.72, "color": "#c8d2f2" },
+   "parts": [
+    { "name": "person", "shape": { "cylinder": { "radius": 0.24, "segments": 8 } }, "base": 0, "top": "height", "color": "$color" }
+   ]
+  },
+  "kiosk": {
+   "description": "Small kiosk or ticket booth with an overhanging canopy. Origin = centre.",
+   "params": { "length": 3, "width": 2, "body": "#dcdfe3", "canopy": "#3a4264" },
+   "parts": [
+    { "name": "booth", "shape": { "box": { "length": "length", "width": "width" } }, "base": 0, "top": 2.6, "color": "$body" },
+    { "name": "canopy", "shape": { "box": { "length": "length + 0.6", "width": "width + 0.6" } }, "base": 2.6, "top": 2.8, "color": "$canopy" }
+   ]
+  },
+  "desk": {
+   "description": "Counter or check-in desk. Heading = the way the operator faces. Origin = centre.",
+   "params": { "length": 1.8, "depth": 0.8, "top_color": "#e6e8ec", "front": "#6b7480" },
+   "parts": [
+    { "name": "front panel", "shape": { "box": { "cx": "depth / 2 - 0.05", "length": 0.1, "width": "length" } }, "base": 0, "top": 1.05, "color": "$front" },
+    { "name": "worktop", "shape": { "box": { "length": "depth", "width": "length" } }, "base": 0.72, "top": 0.76, "color": "$top_color" }
+   ]
+  }
+ }
+}

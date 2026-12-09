@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "iconmap": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/server/iconmap-mcp.mjs",
+        "--profile",
+        "powerbi"
+      ]
+    }
+  }
+}

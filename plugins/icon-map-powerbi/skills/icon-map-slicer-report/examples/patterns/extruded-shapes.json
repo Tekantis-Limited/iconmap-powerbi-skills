@@ -1,0 +1,382 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+ "name": "map",
+ "position": {
+  "x": 0,
+  "y": 0,
+  "z": 0,
+  "height": 1080,
+  "width": 1500,
+  "tabOrder": 0
+ },
+ "visual": {
+  "visualType": "iconMapSlicer99906171E08E452C9C884530F82BBB86",
+  "query": {
+   "queryState": {
+    "category": {
+     "projections": [
+      {
+       "field": {
+        "Column": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "shapes"
+          }
+         },
+         "Property": "row_id"
+        }
+       },
+       "queryRef": "shapes.row_id",
+       "nativeQueryRef": "row_id",
+       "active": true
+      }
+     ]
+    },
+    "imageWKT": {
+     "projections": [
+      {
+       "field": {
+        "Aggregation": {
+         "Expression": {
+          "Column": {
+           "Expression": {
+            "SourceRef": {
+             "Entity": "shapes"
+            }
+           },
+           "Property": "wkt"
+          }
+         },
+         "Function": 3
+        }
+       },
+       "queryRef": "Min(shapes.wkt)",
+       "nativeQueryRef": "Min of wkt"
+      }
+     ]
+    },
+    "tooltip": {
+     "projections": [
+      {
+       "field": {
+        "Aggregation": {
+         "Expression": {
+          "Column": {
+           "Expression": {
+            "SourceRef": {
+             "Entity": "shapes"
+            }
+           },
+           "Property": "id"
+          }
+         },
+         "Function": 3
+        }
+       },
+       "queryRef": "Min(shapes.id)",
+       "nativeQueryRef": "Shape",
+       "displayName": "Shape"
+      },
+      {
+       "field": {
+        "Aggregation": {
+         "Expression": {
+          "Column": {
+           "Expression": {
+            "SourceRef": {
+             "Entity": "shapes"
+            }
+           },
+           "Property": "part"
+          }
+         },
+         "Function": 3
+        }
+       },
+       "queryRef": "Min(shapes.part)",
+       "nativeQueryRef": "Part",
+       "displayName": "Part"
+      },
+      {
+       "field": {
+        "Aggregation": {
+         "Expression": {
+          "Column": {
+           "Expression": {
+            "SourceRef": {
+             "Entity": "shapes"
+            }
+           },
+           "Property": "site"
+          }
+         },
+         "Function": 3
+        }
+       },
+       "queryRef": "Min(shapes.site)",
+       "nativeQueryRef": "Site",
+       "displayName": "Site"
+      }
+     ]
+    }
+   },
+   "sortDefinition": {
+    "sort": [
+     {
+      "field": {
+       "Column": {
+        "Expression": {
+         "SourceRef": {
+          "Entity": "shapes"
+         }
+        },
+        "Property": "row_id"
+       }
+      },
+      "direction": "Descending"
+     }
+    ],
+    "isDefaultSort": true
+   }
+  },
+  "objects": {
+   "circlesConfiguration": [
+    {
+     "properties": {
+      "includeCircleLayer": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "wktConfiguration": [
+    {
+     "properties": {
+      "includeWktLayer": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "map": [
+    {
+     "properties": {
+      "dataMaxRows": {
+       "expr": {
+        "Literal": {
+         "Value": "30000L"
+        }
+       }
+      },
+      "engineFirstSeenEmpty": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "allowTilt": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "defaultZoom": [
+    {
+     "properties": {
+      "defaultLong": {
+       "expr": {
+        "Literal": {
+         "Value": "0.0358D"
+        }
+       }
+      },
+      "defaultLat": {
+       "expr": {
+        "Literal": {
+         "Value": "51.5058D"
+        }
+       }
+      },
+      "defaultZoom": {
+       "expr": {
+        "Literal": {
+         "Value": "16.6D"
+        }
+       }
+      },
+      "defaultPitch": {
+       "expr": {
+        "Literal": {
+         "Value": "58L"
+        }
+       }
+      },
+      "defaultBearing": {
+       "expr": {
+        "Literal": {
+         "Value": "-25L"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "zoom": [
+    {
+     "properties": {
+      "autoZoom": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "wktFormatting": [
+    {
+     "properties": {}
+    },
+    {
+     "properties": {
+      "extrusionAmount": {
+       "expr": {
+        "Measure": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "shapes"
+          }
+         },
+         "Property": "Shape top"
+        }
+       }
+      },
+      "extrusionBaseAmount": {
+       "expr": {
+        "Aggregation": {
+         "Expression": {
+          "Column": {
+           "Expression": {
+            "SourceRef": {
+             "Entity": "shapes"
+            }
+           },
+           "Property": "base"
+          }
+         },
+         "Function": 0
+        }
+       }
+      },
+      "fillTransparency": {
+       "expr": {
+        "Measure": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "shapes"
+          }
+         },
+         "Property": "Shape transparency"
+        }
+       }
+      },
+      "fillColor": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Aggregation": {
+           "Expression": {
+            "Column": {
+             "Expression": {
+              "SourceRef": {
+               "Entity": "shapes"
+              }
+             },
+             "Property": "color"
+            }
+           },
+           "Function": 3
+          }
+         }
+        }
+       }
+      },
+      "outlineColor": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Aggregation": {
+           "Expression": {
+            "Column": {
+             "Expression": {
+              "SourceRef": {
+               "Entity": "shapes"
+              }
+             },
+             "Property": "color"
+            }
+           },
+           "Function": 3
+          }
+         }
+        }
+       }
+      }
+     },
+     "selector": {
+      "data": [
+       {
+        "dataViewWildcard": {
+         "matchingOption": 0
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "visualContainerObjects": {
+   "general": [
+    {
+     "properties": {
+      "keepLayerOrder": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "title": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "drillFilterOtherVisuals": true
+ }
+}

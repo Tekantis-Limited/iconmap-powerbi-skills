@@ -1,0 +1,15 @@
+{
+  "name": "tekantis-icon-map",
+  "owner": {
+    "name": "Tekantis Limited",
+    "url": "https://icon-map.com"
+  },
+  "description": "Tekantis skills for Icon Map.",
+  "plugins": [
+    {
+      "name": "icon-map-powerbi",
+      "source": "./plugins/icon-map-powerbi",
+      "description": "Build, edit and verify Power BI reports that use the Icon Map Pro and Icon Map Slicer custom visuals."
+    }
+  ]
+}

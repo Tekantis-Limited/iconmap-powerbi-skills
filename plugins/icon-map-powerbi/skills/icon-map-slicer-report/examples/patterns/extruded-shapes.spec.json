@@ -1,0 +1,66 @@
+{
+ "name": "Extruded 3D shapes pattern",
+ "about": "Report spec for references/patterns/extruded-3d-shapes.md. Data: examples/patterns/extruded-shapes/ (placements.csv + buildings.csv -> shapes.csv via scripts/extrude-shapes.mjs). Point dataFolder at that folder and dir at an output folder, then run scripts/new-report.mjs on this file.",
+ "dir": "C:/path/to/out",
+ "dataFolder": "C:/path/to/examples/patterns/extruded-shapes/",
+ "tables": [
+  {
+   "name": "shapes",
+   "csv": "shapes.csv",
+   "key": "row_id",
+   "types": { "row_id": "string", "id": "string", "base": "double", "top": "double", "transparency": "double", "floors": "string" },
+   "measures": {
+    "Shape top": {
+     "expr": "-- 0 when the shape's site is filtered out: with the transparency below the row is hidden but stays on the map\nIF ( ISFILTERED ( 'sites'[site] ) && NOT ( SELECTEDVALUE ( shapes[site] ) IN VALUES ( 'sites'[site] ) ), 0, SELECTEDVALUE ( shapes[top] ) )",
+     "format": "0.00"
+    },
+    "Shape transparency": {
+     "expr": "IF ( [Shape top] = 0, 100, SELECTEDVALUE ( shapes[transparency] ) )",
+     "format": "0"
+    }
+   }
+  },
+  {
+   "name": "sites",
+   "disconnected": true,
+   "dax": "DISTINCT ( SELECTCOLUMNS ( shapes, \"site\", shapes[site] ) )",
+   "columns": [ "site" ]
+  }
+ ],
+ "pages": [
+  {
+   "name": "Site in 3D",
+   "visuals": [
+    {
+     "kind": "iconMapSlicer",
+     "name": "map",
+     "position": { "x": 0, "y": 0, "width": 1500, "height": 1080 },
+     "table": "shapes",
+     "id": "row_id",
+     "wkt": "wkt",
+     "layers": { "wkt": {} },
+     "color": { "column": "color" },
+     "bindings": [
+      { "object": "wktFormatting", "property": "extrusionAmount", "measure": "Shape top" },
+      { "object": "wktFormatting", "property": "extrusionBaseAmount", "column": "base" },
+      { "object": "wktFormatting", "property": "fillTransparency", "measure": "Shape transparency" }
+     ],
+     "tooltips": [ { "column": "id", "name": "Shape" }, { "column": "part", "name": "Part" }, { "column": "site", "name": "Site" } ],
+     "objects": {
+      "map": { "allowTilt": true },
+      "defaultZoom": { "defaultLong": 0.0358, "defaultLat": 51.5058, "defaultZoom": 16.6, "defaultPitch": 58, "defaultBearing": -25 },
+      "zoom": { "autoZoom": false }
+     }
+    },
+    {
+     "kind": "slicer",
+     "name": "site_slicer",
+     "table": "sites",
+     "column": "site",
+     "mode": "Dropdown",
+     "position": { "x": 1520, "y": 20, "width": 380, "height": 80 }
+    }
+   ]
+  }
+ ]
+}

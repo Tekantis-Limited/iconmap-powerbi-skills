@@ -1,0 +1,325 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "ims00000000000bimparts1",
+  "position": {
+    "x": 32,
+    "y": 64,
+    "z": 1000,
+    "height": 480,
+    "width": 720,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "iconMapProE938B1CED4834168A55864E1F8E7242E",
+    "query": {
+      "queryState": {
+        "category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PlantParts"
+                    }
+                  },
+                  "Property": "PartID"
+                }
+              },
+              "queryRef": "PlantParts.PartID",
+              "nativeQueryRef": "PartID",
+              "active": true
+            }
+          ]
+        },
+        "featureRef": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PlantParts"
+                        }
+                      },
+                      "Property": "Level1"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Min(PlantParts.Level1)",
+              "nativeQueryRef": "Min of Level1"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PlantParts"
+                        }
+                      },
+                      "Property": "Level2"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Min(PlantParts.Level2)",
+              "nativeQueryRef": "Min of Level2"
+            }
+          ]
+        },
+        "tooltip": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PlantParts"
+                        }
+                      },
+                      "Property": "Status"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Min(PlantParts.Status)",
+              "nativeQueryRef": "Status",
+              "displayName": "Status"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PlantParts"
+                        }
+                      },
+                      "Property": "LastInspected"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Min(PlantParts.LastInspected)",
+              "nativeQueryRef": "Last inspected",
+              "displayName": "Last inspected"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "PlantParts"
+                  }
+                },
+                "Property": "PartID"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "circlesConfiguration": [
+        {
+          "properties": {
+            "includeCircleLayer": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "bimConfiguration": [
+        {
+          "properties": {
+            "includeBimLayer": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "unmatchedParts": {
+              "expr": {
+                "Literal": {
+                  "Value": "'ghost'"
+                }
+              }
+            },
+            "minZoom": {
+              "expr": {
+                "Literal": {
+                  "Value": "15L"
+                }
+              }
+            },
+            "addPartAttributesToTooltip": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "bimSet": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"entries\":[{\"id\":\"plant-room\",\"name\":\"Plant room\",\"source\":{\"kind\":\"url\",\"url\":\"https://files.example.com/models/plant-room.glb.gz\"},\"placement\":{\"method\":\"manual\",\"lngLat\":[-0.1196,51.5033],\"headingDeg\":32,\"altitudeMode\":\"ground\",\"heightM\":0,\"ifc\":null},\"partKey\":{\"kind\":\"key\"}}]}'"
+                }
+              }
+            },
+            "colorParts": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "PlantParts"
+                            }
+                          },
+                          "Property": "StatusColor"
+                        }
+                      },
+                      "Function": 3
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PlantParts"
+                        }
+                      },
+                      "Property": "Transparency"
+                    }
+                  },
+                  "Function": 0
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "map": [
+        {
+          "properties": {
+            "dataMaxRows": {
+              "expr": {
+                "Literal": {
+                  "Value": "30000L"
+                }
+              }
+            },
+            "engineFirstSeenEmpty": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "engine": {
+              "expr": {
+                "Literal": {
+                  "Value": "'maplibre'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "defaultZoom": [
+        {
+          "properties": {
+            "defaultPitch": {
+              "expr": {
+                "Literal": {
+                  "Value": "60L"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "keepLayerOrder": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
