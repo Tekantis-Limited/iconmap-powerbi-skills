@@ -61,7 +61,7 @@ import { resolveBasemapSpec } from "./basemap-style.mjs";
 import { formatUnreachable, interactingPairs, pageInteractions, relationshipTmdl, unreachable } from "./model-graph.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const BLANK = path.resolve(HERE, "../assets/blank-pbip");
+const BLANK = path.resolve(HERE, "../assets/pbip");
 const VISUAL = JSON.parse(fs.readFileSync(path.resolve(HERE, "../references/generated/catalog.json"), "utf8")).visual;
 const GUID = VISUAL.guid;
 const PRODUCT = VISUAL.name === "iconMapSlicer" ? "slicer" : "pro";   // decides the default map interaction
@@ -110,8 +110,8 @@ const REPORT = path.join(DIR, `${NAME}.Report`), MODEL = path.join(DIR, `${NAME}
 const copyTree = (src, dst) => { fs.mkdirSync(dst, { recursive: true }); for (const e of fs.readdirSync(src, { withFileTypes: true })) { const s = path.join(src, e.name), d = path.join(dst, e.name); e.isDirectory() ? copyTree(s, d) : fs.copyFileSync(s, d); } };
 
 // ---------------------------------------------------------------- scaffold (fresh definition each run; keeps .pbi caches if present)
-if (!fs.existsSync(REPORT)) copyTree(path.join(BLANK, "BlankPBIPTemplate.Report"), REPORT);
-if (!fs.existsSync(MODEL)) copyTree(path.join(BLANK, "BlankPBIPTemplate.SemanticModel"), MODEL);
+if (!fs.existsSync(REPORT)) copyTree(path.join(BLANK, "Blank.Report"), REPORT);
+if (!fs.existsSync(MODEL)) copyTree(path.join(BLANK, "Blank.SemanticModel"), MODEL);
 fs.writeFileSync(path.join(DIR, `${NAME}.pbip`), JSON.stringify({ $schema: "https://developer.microsoft.com/json-schemas/fabric/pbip/pbipProperties/1.0.0/schema.json", version: "1.0", artifacts: [{ report: { path: `${NAME}.Report` } }], settings: { enableAutoRecovery: true } }, null, 2));
 const platform = (type, disp, key) => JSON.stringify({ $schema: "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json", metadata: { type, displayName: disp }, config: { version: "2.0", logicalId: stableId(key, guid) } }, null, 2);
 fs.writeFileSync(path.join(REPORT, ".platform"), platform("Report", NAME, "report-logicalId"));

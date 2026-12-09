@@ -32,19 +32,15 @@ Then, inside Claude Code:
 
 ## Install
 
-This repository is private, so Git on your machine must already be able to read it. With the GitHub CLI:
+In a terminal:
 
 ```
-gh auth login
-gh auth setup-git
-```
-
-Then, in a terminal:
-
-```
-claude plugin marketplace add Tekantis-Limited/iconmap-powerbi-skills
+claude plugin marketplace add https://github.com/Tekantis-Limited/iconmap-powerbi-skills.git
 claude plugin install icon-map-powerbi@tekantis-icon-map
 ```
+
+Or inside Claude Code, `/plugin marketplace add https://github.com/Tekantis-Limited/iconmap-powerbi-skills.git` and
+then `/plugin install icon-map-powerbi@tekantis-icon-map`. The full HTTPS URL works without a GitHub account or SSH key.
 
 Restart Claude Code and check it loaded with `claude plugin list`.
 
